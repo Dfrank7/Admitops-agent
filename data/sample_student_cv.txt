@@ -1,0 +1,19 @@
+NAME: Tunde Adeyemi
+EMAIL: tunde.adeyemi@example.com
+PHONE: +234-803-555-0192
+NATIONALITY: Nigerian
+
+TARGET APPLICATION
+Program: MSc in Applied Artificial Intelligence
+Intake: Fall 2027
+
+EDUCATION
+- University of Ibadan (2020 - 2024)
+  BSc in Computer Science
+  GPA: 3.82 / 4.0
+
+LANGUAGE PROFICIENCY
+- IELTS Academic | Overall Score: 7.5 | Date Taken: 2026-06-14
+
+STATEMENT OF PURPOSE (SUMMARY)
+I am a backend and ML engineer focused on deploying reliable AI systems in emerging markets. I want to deepen my expertise in distributed inference and applied NLP through the MSc in Applied Artificial Intelligence.

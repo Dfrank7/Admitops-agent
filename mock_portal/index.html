@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northbridge University — Graduate Application Portal</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f8; margin: 0; padding: 2rem; color: #1f2937; }
+    .card { max-width: 720px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.5rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.35rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.95rem; box-sizing: border-box; }
+    textarea { min-height: 90px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    button { margin-top: 1.5rem; width: 100%; padding: 0.75rem; background: #1d4ed8; color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1e40af; }
+    #confirmation { display: none; margin-top: 1.5rem; padding: 1rem; background: #ecfdf5; border: 1px solid #10b981; border-radius: 6px; color: #065f46; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Northbridge University — Graduate Application</h1>
+    <form id="app-form">
+      <h2>Personal Information</h2>
+      <div class="grid">
+        <div>
+          <label for="first_name">First Name</label>
+          <input id="first_name" name="first_name" required />
+        </div>
+        <div>
+          <label for="last_name">Last Name</label>
+          <input id="last_name" name="last_name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" required />
+        </div>
+        <div>
+          <label for="nationality">Nationality</label>
+          <input id="nationality" name="nationality" required />
+        </div>
+        <div>
+          <label for="target_intake">Target Intake</label>
+          <input id="target_intake" name="target_intake" placeholder="e.g. Fall 2027" required />
+        </div>
+        <div class="full">
+          <label for="target_program">Target Program</label>
+          <input id="target_program" name="target_program" required />
+        </div>
+      </div>
+
+      <h2>Academic History</h2>
+      <div class="grid">
+        <div class="full">
+          <label for="institution">Institution</label>
+          <input id="institution" name="institution" required />
+        </div>
+        <div>
+          <label for="degree">Degree</label>
+          <input id="degree" name="degree" required />
+        </div>
+        <div>
+          <label for="field_of_study">Field of Study</label>
+          <input id="field_of_study" name="field_of_study" required />
+        </div>
+        <div>
+          <label for="graduation_year">Graduation Year</label>
+          <input id="graduation_year" name="graduation_year" type="number" required />
+        </div>
+        <div>
+          <label for="gpa">GPA</label>
+          <input id="gpa" name="gpa" type="number" step="0.01" required />
+        </div>
+      </div>
+
+      <h2>Language Proficiency</h2>
+      <div class="grid">
+        <div>
+          <label for="test_type">Test Type</label>
+          <select id="test_type" name="test_type">
+            <option value="">-- Select --</option>
+            <option value="IELTS">IELTS</option>
+            <option value="TOEFL">TOEFL</option>
+            <option value="DUOLINGO">DUOLINGO</option>
+            <option value="DELF">DELF</option>
+            <option value="TCF">TCF</option>
+            <option value="TEF">TEF</option>
+          </select>
+        </div>
+        <div>
+          <label for="overall_score">Overall Score</label>
+          <input id="overall_score" name="overall_score" type="number" step="0.1" />
+        </div>
+        <div class="full">
+          <label for="statement_of_purpose">Statement of Purpose</label>
+          <textarea id="statement_of_purpose" name="statement_of_purpose"></textarea>
+        </div>
+      </div>
+
+      <button id="submit-btn" type="submit">Submit Application</button>
+    </form>
+
+    <div id="confirmation"></div>
+  </div>
+
+  <script>
+    document.getElementById("app-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const first = document.getElementById("first_name").value;
+      const last = document.getElementById("last_name").value;
+      const program = document.getElementById("target_program").value;
+      const ref = "NBU-" + Math.floor(100000 + Math.random() * 900000);
+      const box = document.getElementById("confirmation");
+      box.style.display = "block";
+      box.textContent = `Application submitted for ${first} ${last} (${program}). Reference ID: ${ref}`;
+    });
+  </script>
+</body>
+</html>
